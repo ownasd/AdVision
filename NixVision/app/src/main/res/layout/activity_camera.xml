@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cameraContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_dark">
+
+    <!-- Camera Preview -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/previewView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Detection Overlay -->
+    <com.nixvision.app.views.DetectionOverlayView
+        android:id="@+id/detectionOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Top Controls Bar -->
+    <LinearLayout
+        android:id="@+id/topControlsBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="@drawable/bg_gradient_top"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical">
+
+        <!-- Back Button -->
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_back"
+            android:contentDescription="@string/ic_back"
+            app:tint="@color/text_primary_dark" />
+
+        <!-- Tool Name -->
+        <TextView
+            android:id="@+id/tvToolName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:textColor="@color/text_primary_dark"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            tools:text="IR Detector" />
+
+        <!-- FPS Indicator -->
+        <TextView
+            android:id="@+id/tvFpsIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/bg_fps_badge"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp"
+            android:textColor="@color/fps_good"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            tools:text="30 FPS" />
+
+        <!-- Resolution Selector -->
+        <Spinner
+            android:id="@+id/spinnerResolution"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_spinner"
+            android:popupBackground="@color/surface_dark" />
+
+    </LinearLayout>
+
+    <!-- Right Side Controls -->
+    <LinearLayout
+        android:id="@+id/rightControlsBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="16dp"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <!-- Switch Camera -->
+        <ImageButton
+            android:id="@+id/btnSwitchCamera"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_control_button"
+            android:src="@drawable/ic_switch_camera"
+            android:contentDescription="@string/btn_switch_camera"
+            app:tint="@color/text_primary_dark" />
+
+        <!-- Flash Toggle -->
+        <ImageButton
+            android:id="@+id/btnFlash"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_control_button"
+            android:src="@drawable/ic_flash_off"
+            android:contentDescription="@string/btn_flash_on"
+            app:tint="@color/text_primary_dark" />
+
+        <!-- Freeze Frame -->
+        <ImageButton
+            android:id="@+id/btnFreeze"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_control_button"
+            android:src="@drawable/ic_freeze"
+            android:contentDescription="@string/btn_freeze"
+            app:tint="@color/text_primary_dark" />
+
+        <!-- Screenshot -->
+        <ImageButton
+            android:id="@+id/btnScreenshot"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_control_button"
+            android:src="@drawable/ic_screenshot"
+            android:contentDescription="@string/btn_screenshot"
+            app:tint="@color/text_primary_dark" />
+
+    </LinearLayout>
+
+    <!-- Bottom Controls Bar -->
+    <LinearLayout
+        android:id="@+id/bottomControlsBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_gradient_bottom"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Detection Info -->
+        <LinearLayout
+            android:id="@+id/layoutDetectionInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvDetectionResult"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/text_primary_dark"
+                android:textSize="14sp"
+                tools:text="Detected: IR LED (95%)" />
+
+            <ImageButton
+                android:id="@+id/btnCopyResult"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_copy"
+                android:contentDescription="@string/action_copy"
+                app:tint="@color/text_primary_dark" />
+
+        </LinearLayout>
+
+        <!-- Sensitivity Slider -->
+        <LinearLayout
+            android:id="@+id/layoutSensitivity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/label_sensitivity"
+                android:textColor="@color/text_secondary_dark"
+                android:textSize="12sp" />
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/sliderSensitivity"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginHorizontal="12dp"
+                android:valueFrom="0.0"
+                android:valueTo="100.0"
+                android:value="50.0"
+                app:thumbColor="@color/primary"
+                app:trackColor="@color/surface_light" />
+
+            <TextView
+                android:id="@+id/tvSensitivityValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="50%"
+                android:textColor="@color/primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Main Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <!-- Record Button -->
+            <ImageButton
+                android:id="@+id/btnRecord"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="24dp"
+                android:background="@drawable/bg_record_button"
+                android:src="@drawable/ic_record"
+                android:contentDescription="@string/btn_record"
+                app:tint="@color/text_primary_dark" />
+
+            <!-- Capture Button -->
+            <ImageButton
+                android:id="@+id/btnCapture"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/bg_capture_button"
+                android:src="@drawable/ic_capture"
+                android:contentDescription="@string/btn_capture"
+                app:tint="@color/background_dark" />
+
+            <!-- Fullscreen Toggle -->
+            <ImageButton
+                android:id="@+id/btnFullscreen"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="24dp"
+                android:background="@drawable/bg_control_button"
+                android:src="@drawable/ic_fullscreen"
+                android:contentDescription="@string/btn_fullscreen"
+                app:tint="@color/text_primary_dark" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Loading Indicator -->
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminateTint="@color/primary"
+        android:visibility="gone" />
+
+    <!-- Toast Message Container -->
+    <TextView
+        android:id="@+id/tvToastMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal|top"
+        android:layout_marginTop="80dp"
+        android:background="@drawable/bg_toast"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        android:textColor="@color/text_primary_dark"
+        android:textSize="14sp"
+        android:visibility="gone"
+        tools:text="Processing..."
+        tools:visibility="visible" />
+
+</FrameLayout>

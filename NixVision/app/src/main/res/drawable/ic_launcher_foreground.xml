@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Background gradient -->
+    <path
+        android:fillColor="#0A0E1A"
+        android:pathData="M0,0h108v108h-108z"/>
+    
+    <!-- Outer ring -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M54,20c-18.8,0 -34,15.2 -34,34s15.2,34 34,34s34,-15.2 34,-34S72.8,20 54,20zM54,82c-15.5,0 -28,-12.5 -28,-28s12.5,-28 28,-28s28,12.5 28,28S69.5,82 54,82z"
+        android:fillAlpha="0.3"/>
+    
+    <!-- Inner eye shape -->
+    <path
+        android:fillColor="#7C4DFF"
+        android:pathData="M54,38c-8.8,0 -16,7.2 -16,16s7.2,16 16,16s16,-7.2 16,-16S62.8,38 54,38zM54,64c-5.5,0 -10,-4.5 -10,-10s4.5,-10 10,-10s10,4.5 10,10S59.5,64 54,64z"/>
+    
+    <!-- Center pupil -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M54,48c-3.3,0 -6,2.7 -6,6s2.7,6 6,6s6,-2.7 6,-6S57.3,48 54,48z"/>
+    
+    <!-- Scan lines -->
+    <path
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="1.5"
+        android:pathData="M20,54h12M76,54h12M54,20v12M54,76v12"
+        android:strokeLineCap="round"/>
+    
+    <!-- Corner accents -->
+    <path
+        android:fillColor="#00FFA3"
+        android:pathData="M30,30l4,0l0,4l-4,0zM74,30l4,0l0,4l-4,0zM30,74l4,0l0,4l-4,0zM74,74l4,0l0,4l-4,0z"/>
+</vector>
