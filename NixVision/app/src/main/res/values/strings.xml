@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Name -->
+    <string name="app_name">NixVision</string>
+    
+    <!-- Main Dashboard -->
+    <string name="dashboard_title">AI Vision Toolbox</string>
+    <string name="search_hint">Search tools…</string>
+    <string name="no_tools_found">No tools found</string>
+    
+    <!-- Tool Names -->
+    <string name="tool_ir_detector">IR Detector</string>
+    <string name="tool_led_color">LED Color Detector</string>
+    <string name="tool_shape_detector">Shape Detector</string>
+    <string name="tool_object_detector">Object Detector</string>
+    <string name="tool_motion_detector">Motion Detector</string>
+    <string name="tool_ocr_reader">OCR Text Reader</string>
+    <string name="tool_qr_scanner">QR/Barcode Scanner</string>
+    
+    <!-- Tool Descriptions -->
+    <string name="desc_ir_detector">Detect infrared LEDs and light sources</string>
+    <string name="desc_led_color">Identify LED colors in real-time</string>
+    <string name="desc_shape_detector">Detect geometric shapes</string>
+    <string name="desc_object_detector">AI-powered object detection</string>
+    <string name="desc_motion_detector">Detect movement in camera view</string>
+    <string name="desc_ocr_reader">Extract text from images</string>
+    <string name="desc_qr_scanner">Scan QR codes and barcodes</string>
+    
+    <!-- Camera Controls -->
+    <string name="btn_switch_camera">Switch Camera</string>
+    <string name="btn_flash_on">Flash On</string>
+    <string name="btn_flash_off">Flash Off</string>
+    <string name="btn_capture">Capture</string>
+    <string name="btn_record">Record</string>
+    <string name="btn_stop">Stop</string>
+    <string name="btn_freeze">Freeze</string>
+    <string name="btn_screenshot">Screenshot</string>
+    <string name="btn_fullscreen">Fullscreen</string>
+    
+    <!-- Detection Controls -->
+    <string name="label_sensitivity">Sensitivity</string>
+    <string name="label_confidence">Confidence Threshold</string>
+    <string name="label_fps">FPS</string>
+    <string name="label_resolution">Resolution</string>
+    
+    <!-- Common Actions -->
+    <string name="action_copy">Copy</string>
+    <string name="action_export">Export</string>
+    <string name="action_share">Share</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_clear">Clear</string>
+    
+    <!-- Messages -->
+    <string name="msg_copied">Copied to clipboard</string>
+    <string name="msg_saved">Saved successfully</string>
+    <string name="msg_exported">Exported successfully</string>
+    <string name="msg_permission_required">Camera permission is required</string>
+    <string name="msg_processing">Processing…</string>
+    <string name="msg_no_detection">No detection</string>
+    
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_dark_mode">Dark Mode</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_auto_save">Auto-save Detections</string>
+    <string name="settings_high_quality">High Quality Mode</string>
+    
+    <!-- History -->
+    <string name="history_title">Detection History</string>
+    <string name="history_empty">No history yet</string>
+    
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_about">About</string>
+    
+    <!-- About -->
+    <string name="about_title">About NixVision</string>
+    <string name="about_version">Version 1.0.0</string>
+    <string name="about_description">A modular AI Vision Toolbox for advanced camera-based detection</string>
+</resources>
